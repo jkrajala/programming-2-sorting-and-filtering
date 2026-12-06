@@ -15,8 +15,11 @@ public class Filtering {
      * @return a new list of posts that does not contain deleted posts
      */
     public static List<Post> filterOutDeletedPosts(List<Post> posts) {
-        // TODO: Implement filtering logic here.
-        return posts;
+        List<Post> filteredPosts = posts.stream()
+                .filter(post -> post.deletedAt() == null)
+                .toList();
+
+        return filteredPosts;
     }
 
     /**
@@ -28,6 +31,10 @@ public class Filtering {
      * @return a new list of posts that only contains posts written by the user
      */
     public static List<Post> filterPostsByUser(User user, List<Post> posts) {
-        return posts.subList(0, 10); // TODO: Implement manual filtering logic here.
+        List<Post> postsByUser = posts.stream()
+                .filter(post -> post.userId() == user.id())
+                .toList();
+
+        return postsByUser; // TODO: Implement manual filtering logic here.
     }
 }

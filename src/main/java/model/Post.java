@@ -1,5 +1,7 @@
 package model;
 
+import java.time.LocalDateTime;
+
 /**
  * This class represents Posts.
  *
@@ -29,6 +31,27 @@ public record Post(
 
         /** Optional time of deletion in ISO format */
         String deletedAt) {
+
+    public static LocalDateTime createTimeObject(Post post) {
+
+        String dateTime = post.publishedAt();
+        int dateIndex = dateTime.indexOf("T");
+        String date = dateTime.substring(0, dateIndex);
+        String time = dateTime.substring(dateIndex + 1);
+        time = time.replace("Z", "");
+        String[] dateParts = date.split("-");
+        int year = Integer.parseInt(dateParts[0]);
+        int month = Integer.parseInt(dateParts[1]);
+        int dayOfMonth = Integer.parseInt(dateParts[2]);
+        String[] timeParts = time.split(":");
+        int hour = Integer.parseInt(timeParts[0]);
+        int minute = Integer.parseInt(timeParts[1]);
+        int second = Integer.parseInt(timeParts[2]);
+
+        LocalDateTime postTime = LocalDateTime.of(year, month, dayOfMonth, hour, minute, second);
+
+        return postTime;
+    }
 
     /*
      * You do not need to modify this class in the exercise. If you want, you can

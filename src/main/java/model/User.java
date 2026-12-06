@@ -1,5 +1,8 @@
 package model;
 
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
+
 /**
  * This class represents Users.
  *
@@ -32,4 +35,31 @@ public record User(
      * If you want to see how this class is used, see the tests in
      * src/test/java/model/UserTest.java.
      */
+    public static long createTimeObject(User user) {
+
+        if (user.registeredAt().contains("T")) {
+            String dateTime = user.registeredAt();
+            int dateIndex = dateTime.indexOf("T");
+            String date = dateTime.substring(0, dateIndex);
+            String time = dateTime.substring(dateIndex + 1, dateIndex + 8);
+
+            String[] dateParts = date.split("-");
+            int year = Integer.parseInt(dateParts[0]);
+            int month = Integer.parseInt(dateParts[1]);
+            int dayOfMonth = Integer.parseInt(dateParts[2]);
+
+            String[] timeParts = time.split(":");
+            int hour = Integer.parseInt(timeParts[0]);
+            int minute = Integer.parseInt(timeParts[1]);
+            int second = Integer.parseInt(timeParts[2]);
+
+            LocalDateTime dateTimeRegistration = LocalDateTime.of(year, month, dayOfMonth, hour, minute, second);
+
+            long registrationTime = dateTimeRegistration.toEpochSecond(ZoneOffset.of("Z"));
+
+            return registrationTime;
+        }
+        return Long.parseLong(user.registeredAt());
+
+    }
 }
